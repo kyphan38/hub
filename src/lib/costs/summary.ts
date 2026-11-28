@@ -64,6 +64,21 @@ export function modelOf(sku: string): string {
   return m ? `gemini ${m[1].replace(/-/g, ' ')}` : 'other';
 }
 
+/**
+ * Readable project name. AI Studio projects are "gen-lang-client-<n>" with the
+ * name chosen in AI Studio: "kyphan38" holds the key the apps share.
+ */
+export function projectLabel(id: string, name: string): string {
+  if (id.startsWith('gen-lang-client-')) {
+    if (name === 'kyphan38') return 'Gemini · shared key';
+    return name ? `Gemini · ${name} key` : id;
+  }
+  const app = id.match(/^kyphan38-([a-z0-9]+)-app$/);
+  if (app) return app[1];
+  if (id === 'kyphan38-storage') return 'storage';
+  return name || id;
+}
+
 export function vnDay(now: number): string {
   return new Date(now + VN_OFFSET_MS).toISOString().slice(0, 10);
 }

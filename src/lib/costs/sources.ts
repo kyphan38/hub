@@ -5,7 +5,7 @@ import { cert, getApp, getApps, initializeApp, type App } from 'firebase-admin/a
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 
-import { shiftMonth, vnDay, type AppUsage, type BillRow } from '@/lib/costs/summary';
+import { projectLabel, shiftMonth, vnDay, type AppUsage, type BillRow } from '@/lib/costs/summary';
 
 /** Apps that write aiUsage/{YYYY-MM}. Project id = kyphan38-<app>-app. */
 export const AI_APPS = ['fina', 'logi', 'hodi', 'legi', 'navi', 'noda', 'cogi'];
@@ -60,6 +60,7 @@ export async function readBilling(now: number): Promise<BillResult> {
       FORMAT_DATE('%Y-%m-%d', DATE(usage_start_time, 'Asia/Ho_Chi_Minh')) AS day,
       service.description AS service,
       IFNULL(project.id, 'no project') AS project,
+      IFNULL(project.name, '') AS project_name,
       sku.description AS sku,
       -- Money put into the AI Studio prepaid wallet. Gemini usage is billed again as it is spent from it.
       (service.description = 'Invoice'
@@ -68,7 +69,7 @@ export async function readBilling(now: number): Promise<BillResult> {
       AVG(currency_conversion_rate) AS rate
     FROM \`${table}\`
     WHERE usage_start_time >= TIMESTAMP(@from, 'Asia/Ho_Chi_Minh')
-    GROUP BY day, service, project, sku, topup`;
+    GROUP BY day, service, project, project_name, sku, topup`;
   try {
     const [rows] = await bq.query({ query, params: { from }, location: 'US' });
     return {
@@ -76,7 +77,7 @@ export async function readBilling(now: number): Promise<BillResult> {
       rows: rows.map((r: Record<string, unknown>) => ({
         day: String(r.day),
         service: String(r.service),
-        project: String(r.project),
+        project: projectLabel(String(r.project), String(r.project_name)),
         sku: String(r.sku),
         net: Number(r.net) || 0,
         rate: Number(r.rate) || 0,

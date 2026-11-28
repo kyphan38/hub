@@ -8,6 +8,7 @@ import {
   formatVnd,
   groupOf,
   modelOf,
+  projectLabel,
   shiftMonth,
   shortVnd,
   summarize,
@@ -162,4 +163,14 @@ test('wallet top-ups are shown apart and left out of every total', () => {
   assert.equal(s.daily[0].values.other, 0);
   assert.equal(s.months.at(-1)!.total, 18000);
   assert.equal(s.months.at(-2)!.total, 18000);
+});
+
+test('projects get readable names', () => {
+  assert.equal(projectLabel('gen-lang-client-0964199697', 'kyphan38'), 'Gemini · shared key');
+  assert.equal(projectLabel('gen-lang-client-0354803233', 'cogi'), 'Gemini · cogi key');
+  assert.equal(projectLabel('gen-lang-client-1', 'evals'), 'Gemini · evals key');
+  assert.equal(projectLabel('gen-lang-client-2', ''), 'gen-lang-client-2');
+  assert.equal(projectLabel('kyphan38-fina-app', 'kyphan38-fina-app'), 'fina');
+  assert.equal(projectLabel('kyphan38-storage', 'kyphan38-storage'), 'storage');
+  assert.equal(projectLabel('no project', ''), 'no project');
 });

@@ -112,7 +112,13 @@ export default function CostsView({ data, onRefresh, onSignOut }: { data: CostsD
                 name: x.name, value: x.total, label: shortVnd(x.total), side: formatPct(x.changePct), color: GROUP_COLOR[groupOf(x.name)],
               }))}
             />
-            {m.topup > 0 && <p className={`${s.note} num`}>AI Studio top-up {shortVnd(m.topup)}, not counted</p>}
+            {m.topup > 0 && (
+              // A top-up is money put into the wallet; Gemini use is billed as it is spent, so counting both would double it.
+              <p className={`${s.note} num`}>
+                Top-up this month {shortVnd(m.topup)}: money in, not a cost ·{' '}
+                <a href="https://aistudio.google.com/billing" target="_blank" rel="noopener">balance ↗</a>
+              </p>
+            )}
           </div>
         )}
         <div>
