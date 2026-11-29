@@ -2,12 +2,13 @@ import Link from 'next/link';
 
 import s from './shell.module.css';
 
-export type Place = 'apps' | 'links' | 'costs';
+export type Place = 'apps' | 'links' | 'costs' | 'health';
 
 const PLACES: { id: Place; href: string }[] = [
   { id: 'apps', href: '/' },
   { id: 'links', href: '/links' },
   { id: 'costs', href: '/costs' },
+  { id: 'health', href: '/health' },
 ];
 
 /** hub's nav (DESIGN.md table): top left, sans 13px lowercase, current place in ink. */

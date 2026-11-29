@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 
 import ServiceWorker from '@/components/ServiceWorker';
+import { ErrorReporter } from '@/shared/errors/reportErrors';
 import { THEME_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        <ErrorReporter app="hub" />
         <Script id="theme" strategy="beforeInteractive">{THEME_SCRIPT}</Script>
         {children}
         <ServiceWorker />

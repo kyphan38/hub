@@ -5,6 +5,7 @@
       "files": [
         "public/sw-core.js"
       ]
-    }
+    },
+    "errors"
   ]
 }
