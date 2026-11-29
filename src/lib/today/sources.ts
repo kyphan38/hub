@@ -4,6 +4,12 @@ import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 
 import { adminApp } from '@/lib/costs/sources';
 import { dayKey, dayStart, windowStart, type AppDays, type DailyApp } from '@/lib/today/summary';
+import {
+  isHubFinaLoggedTx,
+  isHubHodiLoggedEntry,
+  isHubLegiLoggedQuote,
+  isHubLogiLoggedActivity,
+} from '@/shared/contracts/hub-today';
 
 // What counts as "logged today" in each app. If an app changes these
 // collections or fields, update this file (see each app's AGENTS.md).
@@ -25,26 +31,40 @@ const READERS: Record<DailyApp, Reader> = {
   async fina(store, uid, _from, fromMs) {
     const snap = await store.collection(`users/${uid}/transactions`).where('occurredAt', '>=', fromMs).get();
     return snap.docs
-      .filter((d) => ['web', 'import'].includes(String(d.get('source'))))
+      .filter((d) => isHubFinaLoggedTx({ occurredAt: Number(d.get('occurredAt')), source: String(d.get('source')) }))
       .map((d) => dayKey(Number(d.get('occurredAt'))));
   },
   // Today's page with words on it (doc id = day).
   async hodi(store, uid, from) {
     const snap = await store.collection(`users/${uid}/entries`).where('date', '>=', from).get();
-    return snap.docs.filter((d) => Number(d.get('words')) > 0).map((d) => String(d.get('date')));
+    return snap.docs
+      .filter((d) => isHubHodiLoggedEntry({ date: String(d.get('date') ?? ''), words: Number(d.get('words')) }))
+      .map((d) => String(d.get('date')));
   },
   // A quote or thought saved, not in Trash.
   async legi(store, uid, _from, fromMs) {
     const snap = await store.collection(`users/${uid}/quotes`).where('createdAt', '>=', fromMs).get();
     return snap.docs
-      .filter((d) => d.get('deletedAt') == null && ['quote', 'thought'].includes(String(d.get('kind'))))
+      .filter((d) =>
+        isHubLegiLoggedQuote({
+          createdAt: Number(d.get('createdAt')),
+          deletedAt: (d.get('deletedAt') as number | null | undefined) ?? null,
+          kind: String(d.get('kind')),
+        }),
+      )
       .map((d) => dayKey(Number(d.get('createdAt'))));
   },
   // A logged activity, not only planned, not the retired sleep category.
   async logi(store, uid, from) {
     const snap = await store.collection(`users/${uid}/activities`).where('logicalDate', '>=', from).get();
     return snap.docs
-      .filter((d) => d.get('status') !== 'scheduled' && d.get('category') !== 'sleep')
+      .filter((d) =>
+        isHubLogiLoggedActivity({
+          logicalDate: String(d.get('logicalDate') ?? ''),
+          status: String(d.get('status') ?? ''),
+          category: String(d.get('category') ?? ''),
+        }),
+      )
       .map((d) => String(d.get('logicalDate')));
   },
 };

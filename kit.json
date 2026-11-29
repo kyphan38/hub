@@ -6,6 +6,7 @@
         "public/sw-core.js"
       ]
     },
-    "errors"
+    "errors",
+    "contracts"
   ]
 }
