@@ -1,0 +1,10 @@
+{
+  "modules": [
+    {
+      "name": "pwa",
+      "files": [
+        "public/sw-core.js"
+      ]
+    }
+  ]
+}
