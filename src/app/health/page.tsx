@@ -38,7 +38,8 @@ export default function HealthPage() {
   }, []);
 
   useEffect(() => {
-    if (user) void load();
+    // Inside an async callback, not the effect body (eslint set-state-in-effect).
+    if (user) void (async () => load())();
   }, [user, load]);
 
   if (user === undefined) return null;

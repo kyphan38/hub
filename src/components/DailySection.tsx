@@ -7,6 +7,7 @@ import AppTile from './AppTile';
 import Heat from './Heat';
 import s from './home.module.css';
 import type { AppItem } from '@/lib/apps';
+import { useNow } from '@/lib/clock';
 import { auth } from '@/lib/firebase';
 import { isPlainKey, tabTitle } from '@/lib/keys';
 import type { Daily } from '@/lib/today/summary';
@@ -18,6 +19,7 @@ function vnHour(now: number): number {
 
 /** The Daily group. Signed in as the owner, it also shows today's state from the apps' data. */
 export default function DailySection({ index, title, apps }: { index: number; title: string; apps: AppItem[] }) {
+  const now = useNow();
   const [daily, setDaily] = useState<Daily | null>(null);
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export default function DailySection({ index, title, apps }: { index: number; ti
     return () => window.removeEventListener('keydown', onKey);
   }, [daily, apps]);
 
-  return <DailyView index={index} title={title} apps={apps} daily={daily} now={Date.now()} />;
+  return <DailyView index={index} title={title} apps={apps} daily={daily} now={now} />;
 }
 
 /** Drawn from data only, so the dev preview can show it without signing in. */

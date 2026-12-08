@@ -11,7 +11,8 @@
     "start": "next start",
     "test": "TZ=Asia/Ho_Chi_Minh node --test test/*.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run typecheck && npm test"
+    "lint": "eslint",
+    "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "@google-cloud/bigquery": "^9.6.1",
@@ -26,6 +27,8 @@
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
     "typescript": "^5.9.3"
   },
   "overrides": {

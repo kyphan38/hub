@@ -1,5 +1,6 @@
 'use client';
 
+import { useNow } from '@/lib/clock';
 import Footer from './Footer';
 import Nav from './Nav';
 import s from './health.module.css';
@@ -20,7 +21,7 @@ function cellWordClass(level: Level): string | undefined {
 }
 
 export default function HealthView({ data, onRefresh, onSignOut }: { data: HealthData; onRefresh: () => void; onSignOut: () => void }) {
-  const now = Date.now();
+  const now = useNow();
   const attention = data.rows.filter((r) => r.level === 'fail' || r.level === 'warn');
 
   return (

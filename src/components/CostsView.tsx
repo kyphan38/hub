@@ -1,3 +1,4 @@
+import { useNow } from '@/lib/clock';
 import BarList from './BarList';
 import DailyChart from './DailyChart';
 import MonthsChart from './MonthsChart';
@@ -21,6 +22,7 @@ function ago(ms: number): string {
 }
 
 export default function CostsView({ data, onRefresh, onSignOut }: { data: CostsData; onRefresh: () => void; onSignOut: () => void }) {
+  const now = useNow();
   const { summary: m, failedApps } = data;
   // Billing counts only once it has reached this month; before that it would show a false ₫0.
   const billingReady = data.billingReady && m.lastDay !== null;
@@ -35,7 +37,7 @@ export default function CostsView({ data, onRefresh, onSignOut }: { data: CostsD
         right={
           <>
             {m.lastDay && <span>billing through {dayLabel(m.lastDay)}</span>}
-            <span>updated {ago(Date.now() - data.fetchedAt)}</span>
+            <span>updated {ago(now - data.fetchedAt)}</span>
             <button type="button" onClick={onRefresh}>refresh</button>
             <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener">open billing</a>
             <button type="button" onClick={onSignOut}>sign out</button>
