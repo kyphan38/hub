@@ -1,12 +1,5 @@
-// Theme choice: follow the device, or pin light or dark. Kept in localStorage.
+import { parseTheme, THEMES, themeScript, type Theme } from '../shared/theme/theme.ts';
 
-export type Theme = 'system' | 'light' | 'dark';
-export const THEMES: Theme[] = ['system', 'light', 'dark'];
+export { parseTheme, THEMES, type Theme };
 export const THEME_KEY = 'hub-theme';
-
-export function parseTheme(raw: string | null | undefined): Theme {
-  return raw === 'light' || raw === 'dark' ? raw : 'system';
-}
-
-/** Runs in <head> before paint, so a pinned theme never flashes. */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem('${THEME_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
+export const THEME_SCRIPT = themeScript(THEME_KEY);
