@@ -1,16 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
+import { useEffect } from 'react';
 
 import AppTile from './AppTile';
 import Heat from './Heat';
 import s from './home.module.css';
 import type { AppItem } from '@/lib/apps';
 import { useNow } from '@/lib/clock';
-import { auth } from '@/lib/firebase';
 import { isPlainKey, tabTitle } from '@/lib/keys';
 import type { Daily } from '@/lib/today/summary';
+import { useOwnerData } from '@/lib/useOwnerData';
 
 /** Hour in Vietnam time, for the evening reminder. */
 function vnHour(now: number): number {
@@ -20,25 +19,8 @@ function vnHour(now: number): number {
 /** The Daily group. Signed in as the owner, it also shows today's state from the apps' data. */
 export default function DailySection({ index, title, apps }: { index: number; title: string; apps: AppItem[] }) {
   const now = useNow();
-  const [daily, setDaily] = useState<Daily | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    const unsub = onAuthStateChanged(auth, async (user) => {
-      if (!user) return setDaily(null);
-      try {
-        const token = await user.getIdToken();
-        const res = await fetch('/api/today', { headers: { authorization: `Bearer ${token}` } });
-        if (res.ok && live) setDaily(await res.json());
-      } catch {
-        // Offline or not the owner: the group stays a plain list of apps.
-      }
-    });
-    return () => {
-      live = false;
-      unsub();
-    };
-  }, []);
+  // Offline or not the owner: the group stays a plain list of apps.
+  const { data: daily } = useOwnerData<Daily>('today');
 
   // Tab title shows progress; Space opens the next app that is not done.
   useEffect(() => {

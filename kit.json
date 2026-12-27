@@ -6,6 +6,13 @@
         "public/sw-core.js"
       ]
     },
+    {
+      "name": "data",
+      "files": [
+        "kept.ts",
+        "useKept.ts"
+      ]
+    },
     "errors",
     "contracts",
     "theme"
