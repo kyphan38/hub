@@ -15,7 +15,7 @@ const APPS: { app: string; url: string | null; repo: string | null; live: { path
     app: a, url: `https://${a}.kyphan38.com`, repo: a,
     live: [{ path: '/', want: [200] }, { path: '/__/auth/handler?apiKey=check', want: [200] }],
   })),
-  { app: 'hub', url: 'https://kyphan38.com', repo: 'hub', live: [{ path: '/', want: [200] }, { path: '/__/auth/handler?apiKey=check', want: [200] }, { path: '/api/costs', want: [401] }] },
+  { app: 'hub', url: 'https://hub.kyphan38.com', repo: 'hub', live: [{ path: '/', want: [200] }, { path: '/__/auth/handler?apiKey=check', want: [200] }, { path: '/api/costs', want: [401] }] },
   { app: 'cskills', url: 'https://cskills.kyphan38.com', repo: 'cskills', live: [{ path: '/', want: [200] }] },
   { app: 'arca', url: 'https://arca.kyphan38.com', repo: null, live: [{ path: '/', want: [200] }] },
   { app: '_shared', url: null, repo: '_shared', live: [] },
