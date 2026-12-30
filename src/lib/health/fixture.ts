@@ -40,13 +40,13 @@ export function previewData(): { rows: Row[]; errors: ErrorRow[]; fetchedAt: num
     },
     {
       app: 'hub',
-      url: 'https://kyphan38.com',
+      url: 'https://hub.kyphan38.com',
       ci: { status: 'completed', conclusion: 'success', sha: 'd4e5f6a', title: 'chore: clean', at: min(120) },
       deploy: { state: 'success', sha: 'd4e5f6a', at: min(115) },
       probes: [
-        { url: 'https://kyphan38.com/', got: 500, want: [200] },
-        { url: 'https://kyphan38.com/__/auth/handler?apiKey=check', got: 200, want: [200], body: 'other' },
-        { url: 'https://kyphan38.com/api/costs', got: 401, want: [401] },
+        { url: 'https://hub.kyphan38.com/', got: 500, want: [200] },
+        { url: 'https://hub.kyphan38.com/__/auth/handler?apiKey=check', got: 200, want: [200], body: 'other' },
+        { url: 'https://hub.kyphan38.com/api/costs', got: 401, want: [401] },
       ],
     },
     {
